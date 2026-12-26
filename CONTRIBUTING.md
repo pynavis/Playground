@@ -113,4 +113,4 @@ stale.
 
 ## Publishing the catalog site
 
-The site in `docs/` is served at https://playground.pynavis.com/ by Cloudflare Workers static assets (`wrangler.jsonc`). It is not rebuilt on push: after `python tools/build_site.py`, a maintainer signed in to the pyNavis Cloudflare account runs `npx wrangler deploy` from the repo root.
+The site in `docs/` is served at https://playground.pynavis.com/ by Cloudflare Workers static assets (`wrangler.jsonc`). Cloudflare deploys it on every push to `main`, publishing `docs/` as committed; it does not run `tools/build_site.py`, so run that and commit the result first. A maintainer signed in to the pyNavis Cloudflare account can also run `npx wrangler deploy` from the repo root.
